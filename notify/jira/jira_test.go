@@ -402,7 +402,9 @@ func TestJiraTemplating(t *testing.T) {
 			require.NoError(t, err)
 
 			ctx := context.Background()
-			ctx = notify.WithGroupKey(ctx, "1")
+			ctx = notify.WithGroupLabels(ctx, model.LabelSet{
+				"lbl1": "val1",
+			})
 
 			ok, err := pd.Notify(ctx, []*types.Alert{
 				{
