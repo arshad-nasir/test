@@ -402,7 +402,9 @@ func TestJiraTemplating(t *testing.T) {
 			require.NoError(t, err)
 
 			ctx := context.Background()
-			ctx = notify.WithGroupKey(ctx, "1")
+			ctx = notify.WithGroupLabels(ctx, model.LabelSet{
+				"lbl1": "val1",
+			})
 
 			ok, err := pd.Notify(ctx, []*types.Alert{
 				{
@@ -472,7 +474,7 @@ func TestJiraNotify(t *testing.T) {
 					Summary:     "[FIRING:1] test (vm1 critical)",
 					Description: "\n\n# Alerts Firing:\n\nLabels:\n  - alertname = test\n  - instance = vm1\n  - severity = critical\n\nAnnotations:\n\nSource: \n\n\n\n\n",
 					Issuetype:   &idNameValue{Name: "Incident"},
-					Labels:      []string{"ALERT{6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}", "alertmanager", "test"},
+					Labels:      []string{"ALERT{2619b3472463c746278b332eae12b978ff97478bd1cdaa911b06cd2c134e0382}", "alertmanager", "test"},
 					Project:     &issueProject{Key: "OPS"},
 					Priority:    &idNameValue{Name: "High"},
 				},
@@ -516,7 +518,7 @@ func TestJiraNotify(t *testing.T) {
 					Summary:     "[FIRING:1] test (vm1 MINOR MONITORING critical)",
 					Description: "\n\n# Alerts Firing:\n\nLabels:\n  - alertname = test\n  - instance = vm1\n  - issue_type = MINOR\n  - project = MONITORING\n  - severity = critical\n\nAnnotations:\n\nSource: \n\n\n\n\n",
 					Issuetype:   &idNameValue{Name: "MINOR"},
-					Labels:      []string{"ALERT{6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}", "alertmanager", "test"},
+					Labels:      []string{"ALERT{2619b3472463c746278b332eae12b978ff97478bd1cdaa911b06cd2c134e0382}", "alertmanager", "test"},
 					Project:     &issueProject{Key: "MONITORING"},
 					Priority:    &idNameValue{Name: "High"},
 				},
@@ -568,7 +570,7 @@ func TestJiraNotify(t *testing.T) {
 					Summary:     strings.Repeat("A", maxSummaryLenRunes-1) + "…",
 					Description: "\n\n# Alerts Firing:\n\nLabels:\n  - alertname = test\n  - instance = vm1\n\nAnnotations:\n\nSource: \n\n\n\n\n",
 					Issuetype:   &idNameValue{Name: "Incident"},
-					Labels:      []string{"ALERT{6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}", "alertmanager", "test"},
+					Labels:      []string{"ALERT{2619b3472463c746278b332eae12b978ff97478bd1cdaa911b06cd2c134e0382}", "alertmanager", "test"},
 					Project:     &issueProject{Key: "OPS"},
 				},
 			},
@@ -631,7 +633,7 @@ func TestJiraNotify(t *testing.T) {
 					Summary:     "[FIRING:1] test (vm1)",
 					Description: "\n\n# Alerts Firing:\n\nLabels:\n  - alertname = test\n  - instance = vm1\n\nAnnotations:\n\nSource: \n\n\n\n\n",
 					Issuetype:   &idNameValue{Name: "Incident"},
-					Labels:      []string{"ALERT{6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}", "alertmanager", "test"},
+					Labels:      []string{"ALERT{2619b3472463c746278b332eae12b978ff97478bd1cdaa911b06cd2c134e0382}", "alertmanager", "test"},
 					Project:     &issueProject{Key: "OPS"},
 					Priority:    &idNameValue{Name: "High"},
 				},
@@ -686,7 +688,7 @@ func TestJiraNotify(t *testing.T) {
 					Summary:     "[RESOLVED] test (vm1)",
 					Description: "\n\n\n# Alerts Resolved:\n\nLabels:\n  - alertname = test\n  - instance = vm1\n\nAnnotations:\n\nSource: \n\n\n\n",
 					Issuetype:   &idNameValue{Name: "Incident"},
-					Labels:      []string{"ALERT{6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}", "alertmanager", "test"},
+					Labels:      []string{"ALERT{2619b3472463c746278b332eae12b978ff97478bd1cdaa911b06cd2c134e0382}", "alertmanager", "test"},
 					Project:     &issueProject{Key: "OPS"},
 				},
 			},
@@ -740,7 +742,7 @@ func TestJiraNotify(t *testing.T) {
 					Summary:     "[FIRING:1] test (vm1)",
 					Description: "\n\n# Alerts Firing:\n\nLabels:\n  - alertname = test\n  - instance = vm1\n\nAnnotations:\n\nSource: \n\n\n\n\n",
 					Issuetype:   &idNameValue{Name: "Incident"},
-					Labels:      []string{"ALERT{6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}", "alertmanager", "test"},
+					Labels:      []string{"ALERT{2619b3472463c746278b332eae12b978ff97478bd1cdaa911b06cd2c134e0382}", "alertmanager", "test"},
 					Project:     &issueProject{Key: "OPS"},
 				},
 			},

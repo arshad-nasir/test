@@ -16,6 +16,7 @@ package notify
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -25,6 +26,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/prometheus/common/model"
 	"github.com/prometheus/common/version"
 
 	"github.com/prometheus/alertmanager/template"
@@ -296,4 +298,11 @@ func GetFailureReasonFromStatusCode(statusCode int) Reason {
 	}
 
 	return DefaultReason
+}
+
+// HashGroupLabels returns the sha256 hash for a group's labels as integrations
+// may have maximum length requirements on deduplication keys.
+func HashGroupLabels(labels model.LabelSet) string {
+	sum := sha256.Sum256([]byte(labels.String()))
+	return hex.EncodeToString(sum[:])
 }
